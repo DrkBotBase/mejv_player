@@ -37,6 +37,13 @@ package is new, so Google has no download history for it yet. Tap **More details
 from this repository's source, and every release publishes its SHA-256. Updates signed with the same key install
 without the warning.
 
+## Support
+
+MEJV Player is free and has no ads. If it's useful to you, you can help keep it going:
+
+- [Ko-fi](https://ko-fi.com/mejv_)
+- [PayPal](https://www.paypal.com/donate/?business=marziosincro%40gmail.com&currency_code=USD) (also from Colombia)
+
 ## License and attribution
 
 MEJV Player is free software under the **GNU General Public License v3.0 or later** (see [LICENSE](LICENSE)).
