@@ -28,8 +28,9 @@ or the Prism project. All trademarks belong to their owners.
 1. Download **[MEJVPlayer.apk](../../releases/latest/download/MEJVPlayer.apk)** on your phone (Android 8.0 or newer).
 2. Open it and allow installs from your browser or file manager.
 
-On Android TV or Google TV, open the TV installer from your phone (Settings → Speakers, TVs & browser) and type the
-address it shows into the TV's browser or Downloader app.
+On Android TV or Google TV, install the **Downloader** app and enter code **1180023**. You can also open the TV
+installer from your phone (Settings → Speakers, TVs & browser) and type the address it shows into the TV's browser or
+Downloader app.
 
 **If Play Protect says the app isn't safe**, that's the normal warning for any app installed outside Play Store: this
 package is new, so Google has no download history for it yet. Tap **More details → Install anyway**. The APK is built
