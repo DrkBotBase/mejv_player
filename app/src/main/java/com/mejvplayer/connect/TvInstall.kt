@@ -82,7 +82,7 @@ class TvInstall(private val apk: () -> File?) {
          * The AFTVnews Downloader code for `releases/latest/download/MEJVPlayer.apk`, once MEJV Player has published a
          * release and registered its own permanent code (go.aftvnews.com). Blank hides the code in the app.
          */
-        const val DOWNLOADER_CODE = ""
+        const val DOWNLOADER_CODE = "1180023"
 
         /** The installed copy when it's one file (a sideloaded app always is); null for a copy installed in parts. */
         fun installedApk(info: android.content.pm.ApplicationInfo): File? =

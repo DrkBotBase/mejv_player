@@ -17,3 +17,7 @@ CLAUDE.md
 # Local notes and secrets
 me/
 dist/
+
+# Kept on disk only, not published to GitHub
+/promo/
+/docs/
