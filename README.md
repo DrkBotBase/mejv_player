@@ -31,6 +31,11 @@ or the Prism project. All trademarks belong to their owners.
 On Android TV or Google TV, open the TV installer from your phone (Settings → Speakers, TVs & browser) and type the
 address it shows into the TV's browser or Downloader app.
 
+**If Play Protect says the app isn't safe**, that's the normal warning for any app installed outside Play Store: this
+package is new, so Google has no download history for it yet. Tap **More details → Install anyway**. The APK is built
+from this repository's source, and every release publishes its SHA-256. Updates signed with the same key install
+without the warning.
+
 ## License and attribution
 
 MEJV Player is free software under the **GNU General Public License v3.0 or later** (see [LICENSE](LICENSE)).
