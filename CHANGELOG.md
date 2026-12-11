@@ -1,8 +1,24 @@
 # Changelog
 
-What changed in each release. Older releases are described on the [Releases page](https://github.com/Yigder/Prism/releases).
+What changed in each release.
 
-## 1.8.9
+Everything from 1.8.9 down is [Prism](https://github.com/Yigder/Prism)'s own history, kept here because MEJV Player
+is a fork of it and carries all of its features. Releases of Prism are described on
+[Prism's Releases page](https://github.com/Yigder/Prism/releases).
+
+## 1.0.0
+
+The first release of MEJV Player.
+
+- **A fork of Prism 1.8.9**, under its own name and package (`com.mejvplayer`). All of Prism's features are here:
+  word-by-word lyrics, on-device mixes, Sing, DJ mode, Replay, Android Auto, widgets, the TV app and the phone remote.
+- **New name and look.** Its own launcher icons, notification icon, TV screens and web remote, built from the MEJV
+  Player logo.
+- **Looks work as before.** Saved Looks, `PRISMLOOK1:` codes, `.prismlook` files, backups and the community gallery
+  keep the same format, so Looks and backups made in Prism still import.
+- Support now opens [mejv.pro/player](https://mejv.pro/player).
+
+## 1.8.9 (Prism)
 
 ### Lyrics, from everyone
 

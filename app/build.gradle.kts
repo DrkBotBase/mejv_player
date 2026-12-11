@@ -19,27 +19,27 @@ room {
 }
 
 android {
-    namespace = "com.prism.music"
+    namespace = "com.mejvplayer"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.prism.music"
+        applicationId = "com.mejvplayer"
         minSdk = 26
         targetSdk = 36
-        versionCode = 71
-        versionName = "1.8.9"
+        versionCode = 1
+        versionName = "1.0.0"
         vectorDrawables { useSupportLibrary = true }
-        // The name under the launcher icon; a side-by-side build (below) is called "Prism Dev" so it can't be mistaken for Prism.
+        // The name under the launcher icon; a side-by-side build (below) is called "MEJV Dev" so it can't be mistaken for Prism.
         manifestPlaceholders["appLabel"] = "@string/app_name"
         // Only the side-by-side test copy can be profiled from adb (simpleperf / Perfetto), for chasing jank (1.7.4).
         manifestPlaceholders["profileable"] = "false"
         // In-app tests (app/src/androidTest, 1.7.9): Prism on a fixed offline setup, YouTube and lyrics answered from
         // recordings (PrismTestRunner), each test in a fresh app with its data cleared (the orchestrator).
-        testInstrumentationRunner = "com.prism.music.PrismTestRunner"
+        testInstrumentationRunner = "com.mejvplayer.PrismTestRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
         // Tests that need the real internet (@Live) only run when asked for. Prism TV's (@TvTest, 1.8.0) are left out by
         // PrismTestRunner unless a run asks for them (a second name here only works without the orchestrator).
-        testInstrumentationRunnerArguments["notAnnotation"] = "com.prism.music.Live"
+        testInstrumentationRunnerArguments["notAnnotation"] = "com.mejvplayer.Live"
         // Optional: `lastfm.apiKey=…` in local.properties lets genre detection ask Last.fm too.
         val localProps = Properties().apply {
             rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
@@ -70,10 +70,10 @@ android {
             // that gets cut off, or a layout that doesn't turn around, shows up before any translation does.
             isPseudoLocalesEnabled = true
             // `-PsideBySide`: a debug Prism that installs next to the real one (for trying changes on your own phone), as
-            // "Prism Dev". `-PsideBySide=name` installs as com.prism.music.name instead of .dev, beside an older dev copy.
+            // "MEJV Dev". `-PsideBySide=name` installs as com.mejvplayer.name instead of .dev, beside an older dev copy.
             if (project.hasProperty("sideBySide")) {
                 applicationIdSuffix = "." + (project.property("sideBySide") as String).ifBlank { "dev" }
-                manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Prism Dev"
+                manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "MEJV Dev"
             }
             // `-PsingBench`: not debuggable, so Sing's speed test (SingSpeedTest) times Prism's own code as a release
             // runs it (a debuggable app's Kotlin ran Sing's transforms several times slower on the A16).
@@ -89,13 +89,13 @@ android {
                 proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "r8-trial.pro")
             }
             signingConfig = signingConfigs.getByName(if (useReleaseKey) "release" else "debug")
-            // `-PsideBySide` on a release build: the same "Prism Dev" test copy, but optimised like a release (debug
+            // `-PsideBySide` on a release build: the same "MEJV Dev" test copy, but optimised like a release (debug
             // builds run Prism's own audio code slower, which matters when chasing stutters). Always the debug key, so
             // it can't be mistaken for (or installed over) the real Prism.
             if (project.hasProperty("sideBySide")) {
                 applicationIdSuffix = "." + (project.property("sideBySide") as String).ifBlank { "dev" }
                 // `-PsideByLabel="Prism Premium"`: a second test copy that reads differently on the home screen.
-                manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Prism Dev"
+                manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "MEJV Dev"
                 manifestPlaceholders["profileable"] = "true"
                 signingConfig = signingConfigs.getByName("debug")
             }
@@ -570,7 +570,7 @@ abstract class GeneratePrismIcons : DefaultTask() {
         val generated = HashMap<String, Triple<Boolean, Int, List<GenPart>>>()
         val out = StringBuilder()
         out.append("// Generated from design/icons/*.svg by app/build.gradle.kts (GeneratePrismIcons). Edit the drawings, not this.\n")
-        out.append("package com.prism.music.ui.theme\n\n")
+        out.append("package com.mejvplayer.ui.theme\n\n")
         out.append("internal object PrismIconData {\n")
         out.append("    /** [kind]: 0 a line, 1 filled, 2 a line the selected twin fills. [width] in grid units (24 a side). */\n")
         out.append("    class Part(val d: String, val kind: Int, val width: Float)\n")
@@ -636,7 +636,7 @@ abstract class GeneratePrismIcons : DefaultTask() {
             out.append("        ), \"$dots\", \"$dotsFilled\")\n")
         }
         out.append("        else -> error(\"No drawing for icon \$name in design/icons\")\n    }\n}\n")
-        val dir = outputDir.get().asFile.resolve("com/prism/music/ui/theme").apply { mkdirs() }
+        val dir = outputDir.get().asFile.resolve("com/mejvplayer/ui/theme").apply { mkdirs() }
         dir.resolve("PrismIconData.kt").writeText(out.toString())
 
         val res = resDir.get().asFile.resolve("drawable").apply { deleteRecursively(); mkdirs() }
@@ -763,8 +763,8 @@ tasks.withType<Test>().configureEach {
     // dead proxy, which shows any test that reaches the network without the mark.
     useJUnit {
         when {
-            project.hasProperty("liveOnly") -> includeCategories("com.prism.music.LiveNetwork")
-            !project.hasProperty("live") -> excludeCategories("com.prism.music.LiveNetwork")
+            project.hasProperty("liveOnly") -> includeCategories("com.mejvplayer.LiveNetwork")
+            !project.hasProperty("live") -> excludeCategories("com.mejvplayer.LiveNetwork")
         }
     }
     if (project.hasProperty("noNetwork")) {

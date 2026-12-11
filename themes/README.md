@@ -36,4 +36,4 @@ Fonts can't be added here.
 
 `ThemeGalleryTest` (in `app/src/test`) reads this folder: every entry needs a unique, valid id, a code that reads as a
 Look holding only look settings, and its file when it names one. Run `./gradlew :app:testDebugUnitTest --tests
-com.prism.music.ThemeGalleryTest` before opening the pull request.
+com.mejvplayer.ThemeGalleryTest` before opening the pull request.
