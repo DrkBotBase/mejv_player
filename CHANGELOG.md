@@ -6,6 +6,19 @@ Everything from 1.8.9 down is [Prism](https://github.com/Yigder/Prism)'s own his
 is a fork of it and carries all of its features. Releases of Prism are described on
 [Prism's Releases page](https://github.com/Yigder/Prism/releases).
 
+## 1.0.1
+
+- **Import a Spotify playlist from its link, without an account.** Library → Import playlists → From a link. The link
+  is sent to MEJV's API at `mejv.pro` to read the playlist's public metadata (name, songs, artists and lengths);
+  nothing about you is sent and no Spotify sign-in is used. The API reads Spotify's public embed page and never
+  returns an audio link.
+- Each song is looked up on YouTube Music with the import matcher, and the sure matches are saved as a MEJV playlist.
+  The summary lists the songs to review and the ones not found, and the new playlist opens from the same page.
+- Spotify's public embed sends at most 100 songs: a longer playlist is imported only in part, and the app says when
+  it may be truncated.
+- The import entry in Library no longer needs a signed-in account.
+- The TV install page in the app shows the AFTVnews **Downloader** code (`1180023`).
+
 ## 1.0.0
 
 The first release of MEJV Player.

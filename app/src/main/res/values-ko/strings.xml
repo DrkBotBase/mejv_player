@@ -5914,4 +5914,17 @@
     <string name="larger_cover_info">카드 스타일 미니 플레이어에서 앨범 커버를 조금 더 크게 보여줘요.</string>
     <string name="larger_cover_keywords">미니 플레이어 크게 더 큰 확대 커버 아트워크 앨범 아트 카드 mini player cover</string>
     <string name="larger_cover_needs">카드 스타일</string>
+    <string name="import_from_a_link">From a link</string>
+    <string name="import_from_a_link_note">Paste a Spotify playlist link. Its songs are looked up on YouTube Music and saved as a playlist here; no sign-in needed.</string>
+    <string name="spotify_playlist_link">Spotify playlist link</string>
+    <string name="import_link_action">Import playlist</string>
+    <string name="import_link_progress">%1$d of %2$d songs</string>
+    <string name="import_link_done">%1$d of %2$d songs added to \"%3$s\"</string>
+    <string name="import_link_done_none">No songs were found for that playlist.</string>
+    <string name="import_link_unsure">%1$d to review</string>
+    <string name="import_link_missing">%1$d not found</string>
+    <string name="import_link_may_be_truncated">Spotify sends at most 100 songs: the playlist may have more.</string>
+    <string name="import_link_open">Open playlist</string>
+    <string name="import_link_failed">Couldn\'t import that playlist. Check the link and your connection.</string>
+    <string name="import_link_bad_url">That isn\'t a Spotify playlist link.</string>
 </resources>

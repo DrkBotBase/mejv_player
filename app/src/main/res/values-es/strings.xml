@@ -6094,4 +6094,19 @@
     <string name="larger_cover_info">Una portada del álbum un poco más grande en el minirreproductor con estilo Tarjeta.</string>
     <string name="larger_cover_keywords">minirreproductor mini reproductor más grande agrandar portada carátula imagen álbum tarjeta cover</string>
     <string name="larger_cover_needs">Estilo Tarjeta</string>
+
+    <!-- Importar una playlist desde un enlace -->
+    <string name="import_from_a_link">Desde un enlace</string>
+    <string name="import_from_a_link_note">Pega el enlace de una playlist de Spotify. Sus canciones se buscan en YouTube Music y se guardan como playlist aquí; no hace falta iniciar sesión.</string>
+    <string name="spotify_playlist_link">Enlace de la playlist de Spotify</string>
+    <string name="import_link_action">Importar playlist</string>
+    <string name="import_link_progress">%1$d de %2$d canciones</string>
+    <string name="import_link_done">%1$d de %2$d canciones añadidas a «%3$s»</string>
+    <string name="import_link_done_none">No se encontró ninguna canción de esa playlist.</string>
+    <string name="import_link_unsure">%1$d por revisar</string>
+    <string name="import_link_missing">%1$d no encontradas</string>
+    <string name="import_link_may_be_truncated">Spotify envía como máximo 100 canciones: puede que la playlist tenga más.</string>
+    <string name="import_link_open">Abrir playlist</string>
+    <string name="import_link_failed">No se pudo importar la playlist. Comprueba el enlace y la conexión.</string>
+    <string name="import_link_bad_url">Ese enlace no es de una playlist de Spotify.</string>
 </resources>

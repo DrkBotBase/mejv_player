@@ -23,6 +23,17 @@ mixes, Sing, DJ mode, Replay, Android Auto and more) and its Look-based theming,
 **This is an unofficial app.** It is not affiliated with, endorsed by, or connected to Google, YouTube, YouTube Music,
 or the Prism project. All trademarks belong to their owners.
 
+## What's new in 1.0.1
+
+- **Import a Spotify playlist from its link**, no account needed: Library → Import playlists → From a link.
+- The link is sent to MEJV's API at `mejv.pro` to read the playlist's public metadata (name, songs, artists and
+  lengths). Nothing about you is sent, and no Spotify sign-in is used. The API reads Spotify's public embed page and
+  never returns an audio link.
+- Each song is looked up on YouTube Music and the matches are saved as a MEJV playlist. Only sure matches are saved;
+  the summary lists the songs to review and the ones not found.
+- Spotify's public embed sends at most 100 songs, so a longer playlist is imported only in part, and the app says when
+  it may be truncated.
+
 ## Install
 
 1. Download **[MEJVPlayer.apk](../../releases/latest/download/MEJVPlayer.apk)** on your phone (Android 8.0 or newer).
