@@ -30,7 +30,7 @@ object LicenseConfig {
     const val PUBLIC_KEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEpg8QR2+1yXxo/6AxjOisVMqmBUF/6mhIr/PTtO+32Woh/4kb6mMN2dmqwfrXLGJBkUy1anEwhQgSe0VDbaEHYA=="
 
     /** Where a licence is bought (the $5 one-time unlock). */
-    const val BUY_URL = "https://ko-fi.com/mejv_"
+    const val BUY_URL = "https://ko-fi.com/s/39ea93d245"
 
     /** Where the account/order questions go when a key has to be restored. */
     const val HELP_URL = "https://mejv.pro/player"
