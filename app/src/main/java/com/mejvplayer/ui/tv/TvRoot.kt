@@ -105,13 +105,20 @@ class TvNav(private val stack: SnapshotStateList<TvRoute>, private val memory: T
 @Composable
 fun TvRoot(link: kotlinx.coroutines.flow.MutableStateFlow<android.net.Uri?> = remember { kotlinx.coroutines.flow.MutableStateFlow(null) }) {
     TvTheme {
+        val c = com.mejvplayer.ui.theme.LocalContainer.current
+        // The unlock: with nothing valid on the TV, only the licence screen is drawn.
+        val unlock by c.license.state.collectAsState()
+        androidx.compose.runtime.LaunchedEffect(Unit) { c.license.refresh() }
+        if (unlock !is com.mejvplayer.data.license.LicenseState.Trial && unlock !is com.mejvplayer.data.license.LicenseState.Pro) {
+            TvLicenseScreen()
+            return@TvTheme
+        }
         var section by rememberSaveable { mutableStateOf(TvSection.HOME) }
         val stack = remember { mutableStateListOf<TvRoute>() }
         val memory = remember { TvFocusMemory() }
         val sectionKey = "section:${section.name}"
         val nav = remember(stack, memory) { TvNav(stack, memory) { "section:${section.name}" } }
         // First run (plan §2): welcome, then sign in with the phone or carry on without an account.
-        val c = com.mejvplayer.ui.theme.LocalContainer.current
         nav.firstRunDone = { c.settings.setOnboarded(true); c.settings.setTvWelcomed(); nav.clear() }
         // Once per TV, signed out: also a TV that had Prism's phone app before (onboarded there, never offered the
         // sign-in with the phone).

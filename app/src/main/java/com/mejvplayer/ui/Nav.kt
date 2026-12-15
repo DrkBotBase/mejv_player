@@ -43,6 +43,10 @@ object Routes {
     const val MOODS = "moods"
     const val BACKGROUNDS = "backgrounds"
     const val IMPORT = "import"
+    /** The unlock (a trial that ran out, or none yet): nothing else opens until a trial or a key. */
+    const val ACTIVATE = "activate"
+    /** Settings → MEJV Pro: the same page, with a back arrow and the licence's state. */
+    const val PRO = "pro"
     const val TOGETHER = "together"
     const val PODCASTS = "podcasts"
     /** Library → Uploads: the music the listener uploaded to YouTube Music (#332). */

@@ -166,6 +166,13 @@ internal fun BackupAboutContent(
     val restore = rememberRestoreFlow()
     // Prism also checks on its own (at most hourly), as Home does; pre-releases are never offered (UpdateChecker).
     val offered by c.updates.available.collectAsState()
+    val proState by c.license.state.collectAsState()
+    val proValue = when (val st = proState) {
+        is com.mejvplayer.data.license.LicenseState.Pro -> tr(R.string.pro_active)
+        is com.mejvplayer.data.license.LicenseState.Trial -> tr(R.string.pro_trial_left, st.daysLeft)
+        is com.mejvplayer.data.license.LicenseState.Locked -> if (st.trialOver) tr(R.string.pro_trial_over) else tr(R.string.pro_offline_trial)
+        com.mejvplayer.data.license.LicenseState.Loading -> null
+    }
     LaunchedEffect(Unit) { c.updates.check() }
     var check by remember { mutableStateOf<UpdateCheck?>(null) }
     // A crash kept on the phone (CrashLog): there to share whether or not diagnostics are on.
@@ -198,6 +205,9 @@ internal fun BackupAboutContent(
                     check = runCatching { checkNow() }.fold({ v -> if (v != null) UpdateCheck.Newer(v) else UpdateCheck.Current }, { UpdateCheck.Unreachable })
                 }
             }
+        }
+        group(tr(R.string.mejv_pro)) {
+            LinkRow(tr(R.string.mejv_pro), value = proValue, info = tr(R.string.pro_settings_info), action = true) { nav.go(Routes.PRO) }
         }
         // The update itself, installed from here (#201): the same card as Home's, which needs Home to be a tab.
         if (offered != null) item(BACKUP_ABOUT_UPDATE) {

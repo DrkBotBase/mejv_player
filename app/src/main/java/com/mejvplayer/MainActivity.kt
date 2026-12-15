@@ -534,8 +534,23 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         // Done button sat under the tab bar on phones, which it measures itself against when it's opened from Settings).
         val onboardingPicker = (route?.startsWith(Routes.PICK_ARTISTS) == true || route?.startsWith(Routes.ACCOUNT) == true) &&
             backStack?.arguments?.getBoolean("onboarding") == true
+        // The unlock: while it is unknown, or locked, only the activation page opens (or the flows that lead to it).
+        val licenseState by c.license.state.collectAsState()
+        val unlocked = licenseState is com.mejvplayer.data.license.LicenseState.Pro ||
+            licenseState is com.mejvplayer.data.license.LicenseState.Trial
+        LaunchedEffect(route, unlocked, onboardingPicker) {
+            if (unlocked || route == null) return@LaunchedEffect
+            val open = setOf(
+                Routes.ACTIVATE, Routes.PRO, Routes.WELCOME, Routes.LOGIN, Routes.LOGIN_ADD,
+                Routes.SPOTIFY_BEFORE, Routes.SPOTIFY_LOGIN, Routes.DISCORD_LOGIN,
+            )
+            if (route !in open && !onboardingPicker) {
+                navController.navigate(Routes.ACTIVATE) { launchSingleTop = true }
+            }
+        }
         val showChrome = route != Routes.LOGIN && route != Routes.LOGIN_ADD && route != Routes.DISCORD_LOGIN &&
-            route != Routes.SPOTIFY_BEFORE && route != Routes.SPOTIFY_LOGIN && route != Routes.WELCOME && !onboardingPicker
+            route != Routes.SPOTIFY_BEFORE && route != Routes.SPOTIFY_LOGIN && route != Routes.WELCOME &&
+            route != Routes.ACTIVATE && !onboardingPicker
         val tabs = settings.navTabs.map { it.tab(settings.tabNames[it]) }
 
         val together by c.together.state.collectAsState()
@@ -557,7 +572,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         // Decided once: the tab Prism opens on is the root every other tab sits on, and the welcome
         // screen is a real destination, so signing in from it navigates inside a graph that already exists.
         val root = remember { (settings.startTab.takeIf { it in settings.navTabs } ?: settings.navTabs.first()).tab().route }
-        val start = remember { if (!settings.onboarded && !settings.isLoggedIn) Routes.WELCOME else root }
+        val start = if (!settings.onboarded && !settings.isLoggedIn) Routes.WELCOME
+            else if (!unlocked) Routes.ACTIVATE else root
         val goRoot: () -> Unit = {
             navController.navigate(root) {
                 popUpTo(navController.graph.id) { inclusive = true }
@@ -588,6 +604,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         LaunchedEffect(Unit) {
             c.player.errors.collect { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
         }
+        // The unlock is checked once at start (and again when the activation page is opened).
+        LaunchedEffect(Unit) { c.license.refresh() }
         LaunchedEffect(Unit) {
             c.together.events.collect { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
         }
@@ -694,6 +712,16 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                                 onAccount = { navController.navigate(Routes.ACCOUNT + "?onboarding=true") },
                                 onSkip = { navController.navigate(Routes.PICK_ARTISTS + "?onboarding=true") },
                             )
+                        }
+                        composable(Routes.ACTIVATE) {
+                            ScreenBackdrop(BackdropScreen.HOME) {
+                                com.mejvplayer.ui.screens.ActivateScreen(bottomPadding, gate = true) { goRoot() }
+                            }
+                        }
+                        composable(Routes.PRO) {
+                            ScreenBackdrop(BackdropScreen.SETTINGS) {
+                                com.mejvplayer.ui.screens.ActivateScreen(bottomPadding, gate = false) { navController.popBackStack() }
+                            }
                         }
                         composable(
                             Routes.ACCOUNT + "?onboarding={onboarding}",

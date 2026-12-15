@@ -332,6 +332,8 @@ class AppContainer(val app: Application) {
         .readTimeout(30, TimeUnit.SECONDS)
         .apply { TestHooks.network?.let(::addInterceptor) }
         .build()
+    /** The player's unlock: the 7-day trial and the one-time licence key, checked with MEJV's server. */
+    val license by lazy { com.mejvplayer.data.license.LicenseStore(app, http) }
     /**
      * googlevideo's links. 1.8.7 (#408): each fetch notes its connection's address family (never the address), the
      * resolver hears how each link fared, and links asked for over IPv4 only are fetched over IPv4 only too.

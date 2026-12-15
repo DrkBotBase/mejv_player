@@ -6109,4 +6109,34 @@
     <string name="import_link_open">Abrir playlist</string>
     <string name="import_link_failed">No se pudo importar la playlist. Comprueba el enlace y la conexión.</string>
     <string name="import_link_bad_url">Ese enlace no es de una playlist de Spotify.</string>
+
+    <!-- MEJV Pro: la prueba y la licencia -->
+    <string name="mejv_pro">MEJV Pro</string>
+    <string name="pro_subtitle">Un pago, todas las actualizaciones incluidas.</string>
+    <string name="pro_checking">Comprobando tu licencia…</string>
+    <string name="pro_active">MEJV Pro está activo</string>
+    <string name="pro_trial_left">Te quedan %1$d días de prueba</string>
+    <string name="pro_trial_over">Tu prueba de 7 días ha terminado</string>
+    <string name="pro_offline_trial">Conéctate una vez para empezar la prueba</string>
+    <string name="pro_retry">Reintentar</string>
+    <string name="pro_buy">Comprar por 5 USD</string>
+    <string name="pro_buy_info">Un pago, todas las actualizaciones incluidas. El código sigue siendo libre bajo la GPL.</string>
+    <string name="pro_continue">Seguir usando la app</string>
+    <string name="pro_key">Clave de licencia</string>
+    <string name="pro_activate">Activar</string>
+    <string name="pro_restore">Restaurar una compra</string>
+    <string name="pro_restore_info">Reenviamos la clave al email de la compra.</string>
+    <string name="pro_email">Email de la compra</string>
+    <string name="pro_order">ID del pedido</string>
+    <string name="pro_send">Enviar mi clave por email</string>
+    <string name="pro_deactivate">Desactivar este dispositivo</string>
+    <string name="pro_deactivate_info">Libera el lugar de este dispositivo para poder usar la licencia en otro.</string>
+    <string name="pro_privacy">Solo se envía un hash de este dispositivo. Sin cuenta y sin rastreo.</string>
+    <string name="pro_gpl">El código sigue siendo público y libre (GPL-3.0). Comprar el APK oficial apoya el proyecto.</string>
+    <string name="pro_help">¿Necesitas ayuda?</string>
+    <string name="pro_settings_info">Tu prueba, tu clave y la activación de este dispositivo</string>
+    <string name="pro_error_key">Esa clave no es válida</string>
+    <string name="pro_error_server">El servidor de licencias respondió algo inesperado</string>
+    <string name="pro_error_no_license">No hay ninguna licencia activada en este dispositivo</string>
+    <string name="pro_restore_sent">Si el pedido existe, la clave se envió al email de la compra.</string>
 </resources>
