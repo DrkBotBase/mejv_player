@@ -6,6 +6,15 @@ Everything from 1.8.9 down is [Prism](https://github.com/Yigder/Prism)'s own his
 is a fork of it and carries all of its features. Releases of Prism are described on
 [Prism's Releases page](https://github.com/Yigder/Prism/releases).
 
+## 1.0.2
+
+- **A 7-day trial, then a one-time unlock.** The first launch starts the trial with MEJV's server (one per device); after it, the app asks for a US$5 licence key. Existing installs get the same 7-day trial when they update.
+- **MEJV Pro**: the key is bound to the device (3 devices per purchase), checked offline with a signed token, renewed quietly, and can be freed from the app to move it to another phone. Settings → MEJV Pro shows the days left and the devices in use.
+- The trial survives reinstalling the app: the server knows the device, so a reinstall doesn't start it again.
+- The TV shows the same unlock, with a QR to buy and the key typed with the remote.
+- Buying opens `mejv.pro/shop` (the shop page itself is published separately).
+- The source stays free under the GPL; the purchase supports the project and unlocks the official APK.
+
 ## 1.0.1
 
 - **Import a Spotify playlist from its link, without an account.** Library → Import playlists → From a link. The link

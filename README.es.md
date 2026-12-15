@@ -46,6 +46,14 @@ proyecto Prism. Todas las marcas pertenecen a sus dueños.
   </tr>
 </table>
 
+## Novedades en 1.0.2
+
+- **Prueba de 7 días y luego desbloqueo de pago único de 5 USD.** La prueba la lleva el servidor de MEJV, una por dispositivo, así que reinstalar la app no la reinicia. Después, se activa una clave en MEJV Pro.
+- **MEJV Pro** (Ajustes → MEJV Pro): días restantes, dispositivos en uso (3 por compra) y la opción de liberar este dispositivo para usar la clave en otro. La clave se comprueba sin conexión con un token firmado y se renueva en silencio.
+- La TV tiene el mismo desbloqueo, con QR para comprar y la clave escrita con el mando.
+- Comprar abre `mejv.pro/shop`.
+- El código sigue siendo libre bajo la GPL; comprar el APK oficial apoya el proyecto.
+
 ## Novedades en 1.0.1
 
 - **Importa una playlist de Spotify desde su enlace**, sin cuenta: Biblioteca → Importar playlists → Desde un enlace.

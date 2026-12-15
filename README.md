@@ -45,6 +45,14 @@ or the Prism project. All trademarks belong to their owners.
   </tr>
 </table>
 
+## What's new in 1.0.2
+
+- **A 7-day trial, then a one-time US$5 unlock.** The trial is kept by MEJV's server, one per device, so reinstalling the app doesn't start it again. After it, activate a licence key in MEJV Pro.
+- **MEJV Pro** (Settings → MEJV Pro): the days left, the devices in use (3 per purchase) and the option to free this device to use the key on another one. The key is checked offline with a signed token and renewed quietly.
+- The TV has the same unlock, with a QR to buy and the key typed with the remote.
+- Buying opens `mejv.pro/shop`.
+- The source stays free under the GPL; buying the official APK supports the project.
+
 ## What's new in 1.0.1
 
 - **Import a Spotify playlist from its link**, no account needed: Library → Import playlists → From a link.
