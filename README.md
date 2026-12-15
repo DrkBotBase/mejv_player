@@ -7,6 +7,8 @@
 **Your music, refracted.**<br>
 A free YouTube Music client for Android phones and TVs, built on [Prism](https://github.com/Yigder/Prism).
 
+<sub>English · [Español](README.es.md)</sub>
+
 [![Latest release](https://img.shields.io/github/v/release/DrkBotBase/mejv_player?label=download&color=7c4dff)](../../releases/latest)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
