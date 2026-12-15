@@ -29,8 +29,8 @@ object LicenseConfig {
     const val API = "https://mejv.pro/api/license"
     const val PUBLIC_KEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEpg8QR2+1yXxo/6AxjOisVMqmBUF/6mhIr/PTtO+32Woh/4kb6mMN2dmqwfrXLGJBkUy1anEwhQgSe0VDbaEHYA=="
 
-    /** Where a licence is bought (the $5 one-time unlock). */
-    const val BUY_URL = "https://ko-fi.com/s/39ea93d245"
+    /** Where a licence is bought (the $5 one-time unlock): the shop page, so the gateway can change without the app. */
+    const val BUY_URL = "https://mejv.pro/shop"
 
     /** Where the account/order questions go when a key has to be restored. */
     const val HELP_URL = "https://mejv.pro/player"
@@ -42,7 +42,8 @@ object LicenseConfig {
 /** What the app may do right now. */
 sealed interface LicenseState {
     data object Loading : LicenseState
-    data object Pro : LicenseState
+    /** Unlocked by a key; [devices] of [maxDevices] are in use (0 when it isn't known). */
+    data class Pro(val devices: Int = 0, val maxDevices: Int = 0) : LicenseState
     data class Trial(val daysLeft: Int, val expiresAt: Long) : LicenseState
     /** No trial left (or none could start): the app waits for a key. */
     data class Locked(val trialOver: Boolean, val offline: Boolean) : LicenseState
@@ -114,7 +115,7 @@ class LicenseStore(private val context: Context, private val http: OkHttpClient)
         val now = now()
         val pro = readSaved("pro_token", now)
         if (pro != null) {
-            _state.value = LicenseState.Pro
+            _state.value = LicenseState.Pro(prefs.getInt("pro_devices", 0), prefs.getInt("pro_max", 0))
             // Renewed only near its end (or already in the offline grace), not on every start.
             if (pro.e * 1000 - now < 7 * DAY_MS) renewQuietly()
             return
@@ -153,8 +154,9 @@ class LicenseStore(private val context: Context, private val http: OkHttpClient)
         )
         val token = answer.token ?: error(context.getString(R.string.pro_error_server))
         verify(token, LicenseConfig.PUBLIC_KEY, deviceHash, now()) ?: error(context.getString(R.string.pro_error_key))
-        prefs.edit().putString("license_key", key).putString("pro_token", token).apply()
-        _state.value = LicenseState.Pro
+        prefs.edit().putString("license_key", key).putString("pro_token", token)
+            .putInt("pro_devices", answer.devices).putInt("pro_max", answer.maxDevices).apply()
+        _state.value = LicenseState.Pro(answer.devices, answer.maxDevices)
         _message.value = null
     }.onFailure { _message.value = it.message ?: "No se pudo activar la clave" }
 
@@ -162,7 +164,7 @@ class LicenseStore(private val context: Context, private val http: OkHttpClient)
     suspend fun deactivate(): Result<Unit> = runCatching {
         val key = prefs.getString("license_key", null) ?: error(context.getString(R.string.pro_error_no_license))
         post("/deactivate", """{"key":"$key","deviceHash":"$deviceHash"}""")
-        prefs.edit().remove("pro_token").remove("license_key").apply()
+        prefs.edit().remove("pro_token").remove("license_key").remove("pro_devices").remove("pro_max").apply()
         _state.value = LicenseState.Locked(trialOver = true, offline = false)
     }.onFailure { _message.value = it.message ?: "No se pudo desactivar" }
 
@@ -177,6 +179,10 @@ class LicenseStore(private val context: Context, private val http: OkHttpClient)
         val key = prefs.getString("license_key", null) ?: return
         val answer = runCatching { post("/check", """{"key":"$key","deviceHash":"$deviceHash"}""") }.getOrNull() ?: return
         answer.token?.let { save("pro_token", it) }
+        if (answer.maxDevices > 0) {
+            prefs.edit().putInt("pro_devices", answer.devices).putInt("pro_max", answer.maxDevices).apply()
+            (_state.value as? LicenseState.Pro)?.let { _state.value = it.copy(devices = answer.devices, maxDevices = answer.maxDevices) }
+        }
     }
 
     private fun readSaved(name: String, now: Long): Claims? {
@@ -211,6 +217,8 @@ class LicenseStore(private val context: Context, private val http: OkHttpClient)
     ) {
         val token get() = data?.token
         val state get() = data?.state
+        val devices get() = data?.devices ?: 0
+        val maxDevices get() = data?.maxDevices ?: 0
     }
 
     @Serializable
@@ -218,6 +226,8 @@ class LicenseStore(private val context: Context, private val http: OkHttpClient)
         val token: String? = null,
         val state: String? = null,
         val daysLeft: Int = 0,
+        val devices: Int = 0,
+        val maxDevices: Int = 0,
         val expiresAt: String? = null,
     )
 

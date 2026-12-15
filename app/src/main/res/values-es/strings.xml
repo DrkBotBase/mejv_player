@@ -6135,6 +6135,7 @@
     <string name="pro_gpl">El código sigue siendo público y libre (GPL-3.0). Comprar el APK oficial apoya el proyecto.</string>
     <string name="pro_help">¿Necesitas ayuda?</string>
     <string name="pro_settings_info">Tu prueba, tu clave y la activación de este dispositivo</string>
+    <string name="pro_devices">%1$d de %2$d dispositivos</string>
     <string name="pro_error_key">Esa clave no es válida</string>
     <string name="pro_error_server">El servidor de licencias respondió algo inesperado</string>
     <string name="pro_error_no_license">No hay ninguna licencia activada en este dispositivo</string>

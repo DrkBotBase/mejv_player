@@ -69,7 +69,7 @@ fun TvLicenseScreen(modifier: Modifier = Modifier) {
 
     val status = when (val s = state) {
         LicenseState.Loading -> tr(R.string.pro_checking)
-        LicenseState.Pro -> tr(R.string.pro_active)
+        is LicenseState.Pro -> tr(R.string.pro_active)
         is LicenseState.Trial -> tr(R.string.pro_trial_left, s.daysLeft)
         is LicenseState.Locked -> if (s.trialOver) tr(R.string.pro_trial_over) else tr(R.string.pro_offline_trial)
     }

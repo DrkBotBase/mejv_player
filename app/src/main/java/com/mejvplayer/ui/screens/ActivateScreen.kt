@@ -83,7 +83,7 @@ fun ActivateScreen(bottomPadding: Dp, gate: Boolean, onDone: () -> Unit) {
                     Text(
                         when (val s = state) {
                             LicenseState.Loading -> tr(R.string.pro_checking)
-                            LicenseState.Pro -> tr(R.string.pro_active)
+                            is LicenseState.Pro -> tr(R.string.pro_active)
                             is LicenseState.Trial -> tr(R.string.pro_trial_left, s.daysLeft)
                             is LicenseState.Locked -> if (s.trialOver) tr(R.string.pro_trial_over) else tr(R.string.pro_offline_trial)
                         },
@@ -91,7 +91,15 @@ fun ActivateScreen(bottomPadding: Dp, gate: Boolean, onDone: () -> Unit) {
                     )
                 }
 
-                if (state is LicenseState.Pro) {
+                val pro = state as? LicenseState.Pro
+                if (pro != null) {
+                    if (pro.maxDevices > 0) {
+                        Text(
+                            tr(R.string.pro_devices, pro.devices, pro.maxDevices),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     PrismTextButton(onClick = {
                         scope.launch { c.license.deactivate() }
                     }) { Text(tr(R.string.pro_deactivate)) }
@@ -123,7 +131,7 @@ fun ActivateScreen(bottomPadding: Dp, gate: Boolean, onDone: () -> Unit) {
                     }, Modifier.fillMaxWidth()) { Text(tr(R.string.pro_retry)) }
                 }
 
-                if (state !is LicenseState.Pro) {
+                if (pro == null) {
                     Text(tr(R.string.pro_key), style = MaterialTheme.typography.titleSmall)
                     PrismTextField(
                         key, { key = it.take(80) },

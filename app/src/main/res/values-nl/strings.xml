@@ -6045,4 +6045,5 @@
     <string name="pro_error_server">The licence server answered something unexpected</string>
     <string name="pro_error_no_license">No licence is activated on this device</string>
     <string name="pro_restore_sent">If the order exists, the key was sent to the purchase email.</string>
+    <string name="pro_devices">%1$d of %2$d devices</string>
 </resources>
