@@ -23,6 +23,26 @@ mixes, Sing, DJ mode, Replay, Android Auto and more) and its Look-based theming,
 **This is an unofficial app.** It is not affiliated with, endorsed by, or connected to Google, YouTube, YouTube Music,
 or the Prism project. All trademarks belong to their owners.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/mejv_home.jpg" width="230" alt="Home"><br><sub>Home</sub></td>
+    <td align="center"><img src="screenshots/mejv_player_audio.jpg" width="230" alt="Player"><br><sub>Player</sub></td>
+    <td align="center"><img src="screenshots/mejv_player_video.jpg" width="230" alt="Video"><br><sub>Video</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/mejv_lyric.jpg" width="230" alt="Lyrics"><br><sub>Lyrics</sub></td>
+    <td align="center"><img src="screenshots/mejv_import_playlist.jpg" width="230" alt="Import a playlist"><br><sub>Import a playlist</sub></td>
+    <td align="center"><img src="screenshots/mejv_music_recognition.jpg" width="230" alt="Recognition"><br><sub>Recognition</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/mejv_rewind.jpg" width="230" alt="Replay"><br><sub>Replay</sub></td>
+    <td align="center"><img src="screenshots/tv-home.jpg" width="230" alt="Android TV home"><br><sub>Android TV</sub></td>
+    <td align="center"><img src="screenshots/tv-player.jpg" width="230" alt="Android TV player"><br><sub>Android TV player</sub></td>
+  </tr>
+</table>
+
 ## What's new in 1.0.1
 
 - **Import a Spotify playlist from its link**, no account needed: Library → Import playlists → From a link.
