@@ -197,7 +197,7 @@ class RemoteServer(
         val change = req.method == "POST"
         val head = req.method == "HEAD"
         if (req.method != "GET" && !change && !head) { res.text(405, "", security + ("Allow" to "GET, HEAD, POST")); return }
-        if (change && req.header("x-prism") != "1") { res.json(403, """{"error":"header"}""", security); return }
+        if (change && req.header("x-mejv") != "1" && req.header("x-prism") != "1") { res.json(403, """{"error":"header"}""", security); return }
         when (path) {
             "/api/hello" -> {
                 val paired = auth.check(req.cookie(COOKIE)) != null

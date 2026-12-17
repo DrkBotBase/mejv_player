@@ -98,7 +98,7 @@ class RemoteServerTest {
         }
     }
 
-    private val change = mapOf("X-Prism" to "1")
+    private val change = mapOf("X-MEJV" to "1")
 
     @Test
     fun onlyPairedBrowsersGetIn() {
