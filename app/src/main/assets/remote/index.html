@@ -83,11 +83,27 @@
       </div>
       <div id="tab-listen" class="panel" role="tabpanel" hidden>
         <div class="listen">
-          <p class="hint">Plays here what the phone plays, so a PC or an iPhone can listen too. Keep this page open.</p>
-          <button id="listen-toggle" class="primary" type="button">Play here</button>
-          <audio id="audio" preload="none"></audio>
+          <div class="listen-art-wrap">
+            <img id="listen-art" class="listen-art" alt="">
+            <span id="listen-badge" class="listen-badge">This browser</span>
+          </div>
+          <div class="listen-meta">
+            <div id="listen-title" class="listen-title">Nothing playing</div>
+            <div id="listen-artist" class="listen-artist"></div>
+          </div>
+          <div class="listen-progress">
+            <span id="listen-pos" class="time">0:00</span>
+            <input id="listen-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in this browser">
+            <span id="listen-dur" class="time">0:00</span>
+          </div>
+          <div class="listen-controls">
+            <button id="listen-prev" class="icon" type="button" aria-label="Previous"></button>
+            <button id="listen-play" class="icon play" type="button" aria-label="Play here"></button>
+            <button id="listen-next" class="icon" type="button" aria-label="Next"></button>
+          </div>
           <label class="check"><input id="mute-phone" type="checkbox" checked> Mute the phone while listening here</label>
           <p id="listen-note" class="hint"></p>
+          <audio id="audio" preload="none"></audio>
         </div>
       </div>
     </section>

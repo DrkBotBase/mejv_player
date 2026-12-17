@@ -550,8 +550,34 @@
   let listening = false;
   let listenSong = null;
   let mutedBefore = null;
+  let listenSeeking = false;
+
+  $('listen-prev').innerHTML = ICON.prev;
+  $('listen-next').innerHTML = ICON.next;
+  $('listen-play').innerHTML = ICON.play;
 
   function listenNote(text) { $('listen-note').textContent = text || ''; }
+
+  function listenDurationMs() {
+    const fromAudio = isFinite(audio.duration) ? audio.duration * 1000 : 0;
+    return fromAudio || (state ? state.durationMs : 0);
+  }
+
+  function setListenMeta(s) {
+    const song = s && s.song;
+    $('listen-title').textContent = song ? song.title : 'Nothing playing';
+    $('listen-artist').textContent = song ? song.artist : '';
+    $('listen-dur').textContent = fmt(song ? song.durationMs : 0);
+    const art = $('listen-art');
+    if (song && song.art) { if (art.getAttribute('src') !== song.art) art.src = song.art; } else art.removeAttribute('src');
+  }
+
+  function paintListen() {
+    const playing = listening && !audio.paused;
+    $('listen-play').innerHTML = playing ? ICON.pause : ICON.play;
+    $('listen-play').setAttribute('aria-label', playing ? 'Stop here' : 'Play here');
+    $('listen-badge').textContent = listening ? 'Playing here' : 'This browser';
+  }
 
   function mutePhone(on) {
     if (on) {
@@ -570,25 +596,29 @@
     const seekAudio = () => { try { audio.currentTime = at; } catch (e) {} };
     audio.src = `/api/stream?id=${encodeURIComponent(id)}`;
     if (audio.readyState >= 1) seekAudio(); else audio.addEventListener('loadedmetadata', seekAudio, { once: true });
-    if (autoplay) audio.play().then(() => listenNote('')).catch(() => listenNote('Tap “Play here” again to start the sound.'));
+    if (autoplay) audio.play().then(() => listenNote('')).catch(() => listenNote('Tap play again to start the sound.'));
   }
 
   function listenOn() {
     listening = true;
-    $('listen-toggle').textContent = 'Stop here';
+    if (state && !state.playing) control('play');
     if ($('mute-phone').checked) mutePhone(true);
     loadListen(true);
+    paintListen();
   }
 
   function listenOff() {
     listening = false;
-    $('listen-toggle').textContent = 'Play here';
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
     listenSong = null;
     mutePhone(false);
     listenNote('');
+    paintListen();
+    $('listen-pos').textContent = '0:00';
+    $('listen-seek').value = 0;
+    fill($('listen-seek'));
   }
 
   /** The browser's copy follows the phone: its song, its playing, and its place (when it drifts). */
@@ -598,6 +628,7 @@
         ? new MediaMetadata({ title: s.song.title, artist: s.song.artist, album: s.song.album || '', artwork: s.song.art ? [{ src: s.song.art }] : [] })
         : null;
     }
+    setListenMeta(s);
     if (!listening) return;
     const id = s.song ? s.song.s.id : null;
     if (id !== listenSong) { loadListen(s.playing); return; }
@@ -608,7 +639,39 @@
     }
   }
 
-  $('listen-toggle').addEventListener('click', () => (listening ? listenOff() : listenOn()));
+  $('listen-play').addEventListener('click', () => {
+    if (!listening) return listenOn();
+    if (audio.paused) audio.play().catch(() => listenNote('Tap play again to start the sound.'));
+    else audio.pause();
+  });
+  $('listen-prev').addEventListener('click', () => control('previous'));
+  $('listen-next').addEventListener('click', () => control('next'));
+
+  audio.addEventListener('play', paintListen);
+  audio.addEventListener('pause', paintListen);
+  audio.addEventListener('loadedmetadata', () => { $('listen-dur').textContent = fmt(listenDurationMs()); });
+  audio.addEventListener('timeupdate', () => {
+    if (listenSeeking) return;
+    $('listen-pos').textContent = fmt(audio.currentTime * 1000);
+    const dur = listenDurationMs();
+    if (dur > 0) {
+      $('listen-seek').value = Math.round((audio.currentTime * 1000 / dur) * 1000);
+      fill($('listen-seek'));
+    }
+  });
+
+  $('listen-seek').addEventListener('input', () => {
+    listenSeeking = true;
+    fill($('listen-seek'));
+    $('listen-pos').textContent = fmt((Number($('listen-seek').value) / 1000) * listenDurationMs());
+  });
+  $('listen-seek').addEventListener('change', () => {
+    const ms = (Number($('listen-seek').value) / 1000) * listenDurationMs();
+    try { audio.currentTime = ms / 1000; } catch (e) {}
+    if (state) seekTo(ms);
+    listenSeeking = false;
+  });
+
   $('mute-phone').addEventListener('change', (e) => { if (listening) mutePhone(e.target.checked); });
   addEventListener('pagehide', () => {
     if (mutedBefore === null) return;
