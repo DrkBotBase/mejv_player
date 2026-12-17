@@ -29,6 +29,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.Request
 
 @Serializable
 private data class RSong(val title: String, val artist: String, val album: String? = null, val art: String? = null, val durationMs: Long, val s: Song)
@@ -281,6 +283,29 @@ class WebRemote(private val app: Application, private val c: AppContainer) : Rem
         val uri = song.thumbnail?.takeIf { it.startsWith("content://media/external/audio/albumart/") } ?: return null
         val bytes = runCatching { app.contentResolver.openInputStream(android.net.Uri.parse(uri))?.use { it.readBytes() } }.getOrNull() ?: return null
         return "image/jpeg" to bytes
+    }
+
+    /**
+     * The phone's own audio for the browser: the same stream the player would use, read with the
+     * range the browser asks for (the YouTube interceptor turns it into what googlevideo expects).
+     */
+    override fun stream(songId: String, range: String?): StreamAnswer? {
+        if (songId.isBlank()) return null
+        val resolved = runCatching { c.streams.resolve(songId) }.getOrNull() ?: return null
+        val url = resolved.audioUrl.toHttpUrl().newBuilder().removeAllQueryParameters("range").build()
+        val request = Request.Builder().url(url).apply {
+            if (!range.isNullOrBlank()) header("Range", range)
+        }.build()
+        val response = runCatching { c.streamHttp.newCall(request).execute() }.getOrNull() ?: return null
+        if (!response.isSuccessful) { response.close(); return null }
+        return StreamAnswer(
+            code = response.code,
+            contentType = response.header("Content-Type") ?: resolved.mimeType,
+            contentLength = response.body.contentLength().takeIf { it >= 0 },
+            contentRange = response.header("Content-Range"),
+            body = response.body.byteStream(),
+            closeBody = { response.close() },
+        )
     }
 
     private companion object { const val TAG = "PrismRemote" }

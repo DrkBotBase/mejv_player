@@ -58,6 +58,15 @@ class RemoteServerTest {
             {"t":43500,"e":47000,"x":"I've been on my own for long enough","bg":[{"t":45000,"e":46000,"w":"(long"},{"t":46000,"e":47000,"w":"enough)"}]},
             {"t":47500,"e":52000,"x":"Maybe you can show me how to love, maybe"}]}"""
         override fun art(id: String): Pair<String, ByteArray>? = null
+        override fun stream(songId: String, range: String?): StreamAnswer? {
+            done += "stream $songId ${range ?: ""}".trim()
+            if (songId != "fHI8X4OXluQ") return null
+            val all = "0123456789".toByteArray()
+            val from = range?.let { Regex("bytes=(\\d+)-").find(it)?.groupValues?.get(1)?.toInt() } ?: 0
+            if (from >= all.size) return StreamAnswer(416, "audio/mp4", 0, "bytes */${all.size}", ByteArray(0).inputStream(), {})
+            val slice = all.copyOfRange(from, all.size)
+            return StreamAnswer(206, "audio/mp4", slice.size.toLong(), "bytes $from-${all.size - 1}/${all.size}", slice.inputStream(), {})
+        }
         override fun awaitChange(seen: Long, timeoutMs: Long): Long = synchronized(lock) {
             if (version == seen && timeoutMs > 0) lock.wait(timeoutMs)
             version
@@ -152,6 +161,38 @@ class RemoteServerTest {
             assertEquals(200, request(port, "POST", "/api/forget", headers = me + change, body = "{}").status)
             assertEquals(401, request(port, "GET", "/api/state", headers = me).status)
             assertTrue(auth.browsers().isEmpty())
+        } finally {
+            server.stop()
+        }
+    }
+
+    @Test
+    fun streamsAudioForPairedBrowsers() {
+        val phone = FakePhone()
+        val auth = RemoteAuth(MemoryStore())
+        val server = RemoteServer(auth, phone, ::assets, port = 0, wrongDelayMs = 0)
+        assertTrue(server.start())
+        try {
+            val port = server.port
+            assertEquals(401, request(port, "GET", "/api/stream?id=fHI8X4OXluQ").status)
+            val token = (auth.pair(auth.code, "t", "127.0.0.1") as RemoteAuth.PairResult.Paired).token
+            val me = mapOf("Cookie" to "prism_remote=$token")
+
+            val full = request(port, "GET", "/api/stream?id=fHI8X4OXluQ", headers = me)
+            assertEquals(206, full.status)
+            assertEquals("0123456789", full.body)
+            assertEquals("audio/mp4", full.headers["content-type"])
+            assertEquals("bytes 0-9/10", full.headers["content-range"])
+            assertEquals("bytes", full.headers["accept-ranges"])
+
+            val part = request(port, "GET", "/api/stream?id=fHI8X4OXluQ", headers = me + ("Range" to "bytes=4-"))
+            assertEquals("456789", part.body)
+
+            val head = request(port, "HEAD", "/api/stream?id=fHI8X4OXluQ", headers = me)
+            assertEquals(206, head.status)
+            assertEquals("", head.body)
+
+            assertEquals(404, request(port, "GET", "/api/stream?id=nope", headers = me).status)
         } finally {
             server.stop()
         }

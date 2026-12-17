@@ -67,6 +67,7 @@
         <button role="tab" type="button" data-tab="lyrics" aria-selected="true">Lyrics</button>
         <button role="tab" type="button" data-tab="queue" aria-selected="false">Queue</button>
         <button role="tab" type="button" data-tab="search" aria-selected="false">Search</button>
+        <button role="tab" type="button" data-tab="listen" aria-selected="false">Listen here</button>
       </nav>
       <div id="tab-lyrics" class="panel" role="tabpanel">
         <div id="lyrics" class="lyrics"></div>
@@ -79,6 +80,15 @@
           <input id="q" type="search" placeholder="Search songs" aria-label="Search songs" autocomplete="off">
         </form>
         <ul id="results" class="results"></ul>
+      </div>
+      <div id="tab-listen" class="panel" role="tabpanel" hidden>
+        <div class="listen">
+          <p class="hint">Plays here what the phone plays, so a PC or an iPhone can listen too. Keep this page open.</p>
+          <button id="listen-toggle" class="primary" type="button">Play here</button>
+          <audio id="audio" preload="none"></audio>
+          <label class="check"><input id="mute-phone" type="checkbox" checked> Mute the phone while listening here</label>
+          <p id="listen-note" class="hint"></p>
+        </div>
       </div>
     </section>
   </div>

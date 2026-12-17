@@ -203,6 +203,7 @@
     $('dur').textContent = fmt(s.durationMs);
     renderQueue(s);
     if (songChanged) loadLyrics(song ? song.s.id : null);
+    syncListen(s);
   }
 
   function fill(range) {
@@ -543,6 +544,88 @@
     volTimer = setTimeout(() => control('volume', Number(vol.value)), 90);
   });
 
+  // ------------------------------------------------------------ Listening here
+
+  const audio = $('audio');
+  let listening = false;
+  let listenSong = null;
+  let mutedBefore = null;
+
+  function listenNote(text) { $('listen-note').textContent = text || ''; }
+
+  function mutePhone(on) {
+    if (on) {
+      if (mutedBefore === null && state && state.volume >= 0) { mutedBefore = state.volume; control('volume', 0); }
+    } else if (mutedBefore !== null) {
+      control('volume', mutedBefore);
+      mutedBefore = null;
+    }
+  }
+
+  function loadListen(autoplay) {
+    const id = state && state.song ? state.song.s.id : null;
+    if (!id) { listenNote('Nothing is playing on the phone.'); return; }
+    listenSong = id;
+    const at = (state.positionMs || 0) / 1000;
+    const seekAudio = () => { try { audio.currentTime = at; } catch (e) {} };
+    audio.src = `/api/stream?id=${encodeURIComponent(id)}`;
+    if (audio.readyState >= 1) seekAudio(); else audio.addEventListener('loadedmetadata', seekAudio, { once: true });
+    if (autoplay) audio.play().then(() => listenNote('')).catch(() => listenNote('Tap “Play here” again to start the sound.'));
+  }
+
+  function listenOn() {
+    listening = true;
+    $('listen-toggle').textContent = 'Stop here';
+    if ($('mute-phone').checked) mutePhone(true);
+    loadListen(true);
+  }
+
+  function listenOff() {
+    listening = false;
+    $('listen-toggle').textContent = 'Play here';
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    listenSong = null;
+    mutePhone(false);
+    listenNote('');
+  }
+
+  /** The browser's copy follows the phone: its song, its playing, and its place (when it drifts). */
+  function syncListen(s) {
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.metadata = listening && s.song
+        ? new MediaMetadata({ title: s.song.title, artist: s.song.artist, album: s.song.album || '', artwork: s.song.art ? [{ src: s.song.art }] : [] })
+        : null;
+    }
+    if (!listening) return;
+    const id = s.song ? s.song.s.id : null;
+    if (id !== listenSong) { loadListen(s.playing); return; }
+    if (!s.playing && !audio.paused) audio.pause();
+    if (s.playing && audio.paused) audio.play().catch(() => {});
+    if (!audio.paused && Math.abs(audio.currentTime * 1000 - s.positionMs) > 2500) {
+      try { audio.currentTime = s.positionMs / 1000; } catch (e) {}
+    }
+  }
+
+  $('listen-toggle').addEventListener('click', () => (listening ? listenOff() : listenOn()));
+  $('mute-phone').addEventListener('change', (e) => { if (listening) mutePhone(e.target.checked); });
+  addEventListener('pagehide', () => {
+    if (mutedBefore === null) return;
+    fetch('/api/control', {
+      method: 'POST', keepalive: true, credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'X-MEJV': '1' },
+      body: JSON.stringify({ action: 'volume', value: mutedBefore }),
+    });
+    mutedBefore = null;
+  });
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.setActionHandler('play', () => control('play'));
+    navigator.mediaSession.setActionHandler('pause', () => control('pause'));
+    navigator.mediaSession.setActionHandler('nexttrack', () => control('next'));
+    navigator.mediaSession.setActionHandler('previoustrack', () => control('previous'));
+  }
+
   $('unpair').addEventListener('click', async () => {
     if (!confirm('Unpair this browser? You’ll need a new code from the phone to use it again.')) return;
     await send('/api/forget', {});
@@ -551,7 +634,7 @@
 
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.tabs button').forEach((o) => o.setAttribute('aria-selected', String(o === b)));
-    ['lyrics', 'queue', 'search'].forEach((t) => { $(`tab-${t}`).hidden = t !== b.dataset.tab; });
+    ['lyrics', 'queue', 'search', 'listen'].forEach((t) => { $(`tab-${t}`).hidden = t !== b.dataset.tab; });
     if (b.dataset.tab === 'search') $('q').focus();
     if (b.dataset.tab === 'lyrics') { lastLine = -2; userScrolledAt = 0; }
     if (b.dataset.tab === 'queue') { const r = $('queue').querySelector('.row.now'); if (r) r.scrollIntoView({ block: 'center' }); }

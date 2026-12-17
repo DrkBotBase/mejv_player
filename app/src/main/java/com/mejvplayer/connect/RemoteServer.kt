@@ -139,8 +139,22 @@ interface RemoteApi {
     fun lyrics(): String
     /** A local song's cover: its type and bytes. */
     fun art(id: String): Pair<String, ByteArray>?
+    /** Opens [songId]'s audio for a byte [range] ("bytes=from-to"), or null when it can't be played. */
+    fun stream(songId: String, range: String?): StreamAnswer?
     /** A counter that moves on whenever what's playing changes; [awaitChange] waits for it to move past [seen]. */
     fun awaitChange(seen: Long, timeoutMs: Long): Long
+}
+
+/** A song's audio opened for the browser: what to answer, and the bytes still to read. */
+class StreamAnswer(
+    val code: Int,
+    val contentType: String?,
+    val contentLength: Long?,
+    val contentRange: String?,
+    val body: java.io.InputStream,
+    private val closeBody: () -> Unit,
+) : java.io.Closeable {
+    override fun close() = closeBody()
 }
 
 /**
@@ -181,7 +195,8 @@ class RemoteServer(
         val path = req.path
         if (!path.startsWith("/api/")) { page(path, res); return }
         val change = req.method == "POST"
-        if (req.method != "GET" && !change) { res.text(405, "", security + ("Allow" to "GET, POST")); return }
+        val head = req.method == "HEAD"
+        if (req.method != "GET" && !change && !head) { res.text(405, "", security + ("Allow" to "GET, HEAD, POST")); return }
         if (change && req.header("x-prism") != "1") { res.json(403, """{"error":"header"}""", security); return }
         when (path) {
             "/api/hello" -> {
@@ -201,6 +216,21 @@ class RemoteServer(
             path == "/api/art" && !change -> {
                 val a = api.art(req.query["id"].orEmpty())
                 if (a == null) res.text(404, "", security) else res.send(200, a.first, a.second, security - "Cache-Control" + ("Cache-Control" to "max-age=3600"))
+            }
+            path == "/api/stream" && !change -> {
+                val answer = api.stream(req.query["id"].orEmpty(), req.header("range"))
+                if (answer == null) { res.text(404, "", security); return }
+                answer.use { s ->
+                    val headers = security + buildMap {
+                        put("Accept-Ranges", "bytes")
+                        put("Cache-Control", "no-store")
+                        s.contentType?.let { put("Content-Type", it) }
+                        s.contentRange?.let { put("Content-Range", it) }
+                    }
+                    val out = res.start(s.code, headers, s.contentLength)
+                    if (!head) s.body.copyTo(out, 64 * 1024)
+                    out.flush()
+                }
             }
             path == "/api/control" && change -> {
                 val action = body!!.str("action") ?: return res.json(400, """{"error":"action"}""", security)
