@@ -6,6 +6,13 @@ Everything from 1.8.9 down is [Prism](https://github.com/Yigder/Prism)'s own his
 is a fork of it and carries all of its features. Releases of Prism are described on
 [Prism's Releases page](https://github.com/Yigder/Prism/releases).
 
+## 2.0.0
+
+- **Listen from a browser.** MEJV Connect's page has a **Listen here** player: the phone keeps the song going (muted) and the browser plays the same audio over the local network, with its own progress, play/pause, previous/next and a switch to mute the phone. It works on a PC or an iPhone on the same Wi-Fi.
+- **MEJV Pro.** A 7-day trial, then a one-time unlock: a key bound to the device, up to 3 devices, checked offline, renewed quietly and with the option to free a device. Settings → MEJV Pro. The TV has the same unlock.
+- The share image is saved as `mejv-share.png`.
+- The web remote and the app now agree on the `X-MEJV` header, so pairing works again.
+
 ## 1.0.2
 
 - **A 7-day trial, then a one-time unlock.** The first launch starts the trial with MEJV's server (one per device); after it, the app asks for a US$5 licence key. Existing installs get the same 7-day trial when they update.

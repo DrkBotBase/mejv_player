@@ -46,6 +46,12 @@ proyecto Prism. Todas las marcas pertenecen a sus dueños.
   </tr>
 </table>
 
+## Novedades en 2.0.0
+
+- **Escucha desde un navegador.** La página de MEJV Connect tiene un reproductor **Listen here**: el teléfono sigue con la canción (silenciado) y el navegador reproduce el mismo audio por la red local, con su propio progreso, play/pausa, anterior/siguiente y un interruptor para silenciar el teléfono. Funciona en un PC o un iPhone en la misma Wi-Fi.
+- **MEJV Pro.** Prueba de 7 días y luego un desbloqueo de pago único: clave atada al dispositivo, hasta 3 dispositivos, comprobación sin conexión, renovación silenciosa y opción de liberar un dispositivo. Ajustes → MEJV Pro. La TV tiene el mismo desbloqueo.
+- La imagen de compartir se guarda como `mejv-share.png`.
+
 ## Novedades en 1.0.2
 
 - **Prueba de 7 días y luego desbloqueo de pago único de 5 USD.** La prueba la lleva el servidor de MEJV, una por dispositivo, así que reinstalar la app no la reinicia. Después, se activa una clave en MEJV Pro.

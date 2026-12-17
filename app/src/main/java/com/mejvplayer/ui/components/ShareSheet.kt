@@ -106,7 +106,7 @@ fun ShareSheet(target: ShareTarget, onDismiss: () -> Unit) {
         busy = true
         scope.launch {
             val text = link?.let { "$message\n$it" } ?: message
-            if (!shareLayer(context, card, "prism-share.png", text, chooserTitle)) {
+            if (!shareLayer(context, card, "mejv-share.png", text, chooserTitle)) {
                 Toast.makeText(context, tr(R.string.couldn_t_make_the_picture_to), Toast.LENGTH_SHORT).show()
             }
             busy = false
